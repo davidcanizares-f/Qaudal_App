@@ -1,13 +1,14 @@
-# Proyecto del Progreso 3 de HCI (UDLA)
+**URL:** https://davidcanizares-f.github.io/Qaudal_App/
 
-Plantilla para construir, por sprints y con ayuda de la IA, la aplicación web de su proyecto: la misma interfaz que evaluaron en el Progreso 1 y midieron en el Progreso 2, ahora funcionando.
+# Qaudal
 
-> Ejemplo completo (caso del cubículo de la biblioteca): [hci-proyecto-ejemplo](https://github.com/AndSanG/hci-proyecto-ejemplo), [ver publicado](https://andsang.github.io/hci-proyecto-ejemplo/)
+App para repartir el dinero en *buckets* apenas llega, registrar gastos en segundos y revertir cualquier error sin perder registros. Proyecto del Progreso 3 de HCI (UDLA): el prototipo de Figma del P2 convertido en una aplicación web publicada.
 
-<!-- Al usar la plantilla, cambien el título por el nombre de su app y completen esta línea: -->
-**Equipo:** TODO: NRC, número de equipo e integrantes.
+**Equipo:** NRC 5447, Equipo 06: David Cañizares, Sebastián Orbe, Jean Pierre Rosas y Derek Yépez.
 
-**URL:** TODO: su URL publicada
+**Figma:** [Qaudal - Prototipo P2](https://www.figma.com/design/iJYQhvYj5bw3KarxnU1foH/Qaudal---Prototipo-P2?node-id=0-1) · **Repositorio:** https://github.com/davidcanizares-f/Qaudal_App
+
+> Hecho a partir de la plantilla del curso. Ejemplo completo del docente (caso del cubículo de la biblioteca): [hci-proyecto-ejemplo](https://github.com/AndSanG/hci-proyecto-ejemplo).
 
 ## Qué va dónde
 

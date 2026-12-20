@@ -2,36 +2,66 @@
 
 Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revisa el equipo al cerrar el sprint ([prompts/04-cerrar-sprint.md](../prompts/04-cerrar-sprint.md)).
 
-## Sprint 1 (semana 12)
+## Sprint 1 (semana 12: lun 14 al dom 20 dic)
 
-- **Objetivo:** TODO (el de `04-backlog.md`)
-- **Historias:** TODO
+- **Objetivo:** publicar la app con el flujo principal completo (repartir, gastar, mover y revertir), con datos que se guardan y el repositorio documentado.
+- **Historias:** HU2, HU3, HU4, HU5, HU6, HU9, HU1 (en orden de construcción). Plan B del Taller ágil: si no alcanza, HU9 y HU1 pasan al sprint 2.
+- **Roles:** Product Owner, David Cañizares; Scrum Master, Sebastián Orbe.
 
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Docs | `docs/` completo con el P1, el P2 y el backlog del Taller ágil; capturas del Figma en `docs/figma/`; colores y tipografía del Figma en `docs/DESIGN.md` y `css/tokens.css`; nombre y color de la app en `manifest.json` | Derek Yépez (responsable de `docs/`) | `Docs: llenar docs del P1, P2 y Taller ágil` |
+| HU2 | Pendiente de construir (responsable: Sebastián Orbe) | — | — |
+| HU3 | Pendiente de construir (responsable: David Cañizares) | — | — |
+| HU4 | Pendiente de construir (responsable: Jean Pierre Rosas) | — | — |
+| HU5 | Pendiente de construir (responsable: Derek Yépez) | — | — |
+| HU6 | Pendiente de construir (responsable: Sebastián Orbe) | — | — |
+| HU9 | Pendiente de construir (responsable: Jean Pierre Rosas) | — | — |
+| HU1 | Pendiente de construir (responsable: David Cañizares) | — | — |
+
+El agente reemplaza cada fila "Pendiente" al terminar la historia (qué se construyó y su commit `HUx: ...`); el equipo anota quién la revisó con `prompts/03-revisar.md`.
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
-- **¿Terminó la tarea?** TODO: sí sin ayuda, sí con ayuda o no
-- **Dónde se trabó:** TODO
-- **Sugerencia:** TODO
+Se hace con la app publicada. Plan del Taller ágil para este sprint: registrar un gasto de $3.50 en Comida desde Inicio y desde el detalle del bucket, con 3 personas (las 2 de la validación del P2 y 1 nueva), midiendo éxito, tiempo, errores y toques de T2 frente a la línea base (5,5 s; 0 errores; 3 toques) y al prototipo (4,0 s; 0 errores; 3 toques).
+
+- **¿Terminó la tarea?** Sin resultado todavía: la prueba se hace con la app publicada.
+- **Dónde se trabó:** Sin resultado todavía.
+- **Sugerencia:** Sin resultado todavía.
 
 ### Diferencias con el Figma y decisión
 
+Diferencias previstas antes de construir. Cada una lleva su dato; las que no tienen dato de usuarios dicen "sin dato" y las decide el equipo.
+
 | Diferencia | ¿La dejamos o la corregimos? | Dato o razón |
 |---|---|---|
-| TODO | TODO | TODO |
+| El detalle de bucket tiene un botón "Gasto rápido" que abre la hoja con ese bucket ya elegido (no existe en el Figma) | La dejamos (es HU5) | Encuesta P6: 7 de 34 buscaron primero el gasto en la tarjeta del bucket |
+| Todas las tarjetas de bucket abren su detalle (en el Figma solo Transporte tiene enlace) | La dejamos | HU5 necesita el detalle de Comida; P6 (7 de 34 tocaron la tarjeta de Comida) |
+| Botón "Revertir último movimiento": fondo `#0B6B73` con texto blanco en lugar de `#00C8B3` | La corregimos | Texto blanco sobre `#00C8B3` da 2,1:1 y no cumple el 4,5:1 de AGENTS.md; con `#0B6B73` da 6,2:1 |
+| Una fila "Revertido" y una fila "Reversión" ya no muestran el botón Revertir (en el Figma, "Mover a Gastos" revertido aún lo tiene) | La corregimos | Criterio 2 de HU1 ("la fila original sin botón Revertir"); H6 |
+| El título de la reversión es "Reversión de: [movimiento]" en todos los casos (el Figma mezcla "Reversión: vuelve a Transporte" y "Reversión de: Mover a Gastos") | Usamos "Reversión de:" | Hallazgo H7 (sev. 2) pide decir desde dónde; coincide con el criterio de HU12. Los datos de ejemplo conservan "Reversión: vuelve a Ahorro" tal cual |
+| La X del aviso lo cierra y deja a Andrés en la misma pantalla (en el Figma la X lleva a Inicio) | La dejamos | T3 pide "comprobar en el Historial que quedó revertido" (Ficha de lanzamiento); volver a Inicio lo sacaría de ahí |
+| El aviso no se cierra solo: queda hasta que se toca X | La dejamos | Encuesta P12: 10 de 34 dudaron si la acción se hizo y la interpretación pide que el aviso dure más |
+| Textos de 12 a 14 px del Figma (fechas, etiquetas, barra inferior) suben a 16 px | La dejamos | Regla de AGENTS.md (16 px o más) y Encuesta P13 (6 de 34 textos o números difíciles de leer) |
+| La barra inferior queda siempre visible (sticky) y el contenido se desplaza | La dejamos | Encuesta P15: 1 de 19 lo pidió; regla de "Vista: celular" de AGENTS.md |
+| Sin barra de estado falsa ("9:41"): el celular ya muestra la suya | La dejamos | Sin dato: es decoración del marco de Figma |
+| La fecha de Inicio y de los movimientos nuevos es la del día real; los datos de ejemplo conservan las del Figma (17 oct) | La dejamos | Sin dato: lo decide el equipo |
+| El interruptor de modo oscuro no aparece | La dejamos fuera en este sprint | Modo oscuro de todas las pantallas es "Podría" y no está en las 12 historias (Taller ágil) |
+| Compromisos muestra la pantalla del Figma con sus datos, sin el botón "Agregar pago" | La dejamos hasta HU11 (sprint 3) | "Agregar pago" no tiene enlace en el Figma y la lista de cotejo pide que todo botón lleve a alguna parte |
+| Los − / + del reparto funcionan en pasos de 5 % ($15.00) con "100% asignado" y "Te pasaste $15.00 (5%)", como en el Figma | La dejamos | T1 pide ajustar un porcentaje antes de confirmar. Escribir el monto en dólares y el estado "Falta" quedan para HU7 (sprint 2) |
+| "Otro valor" se ve en Gasto rápido y Mover dinero pero no se puede usar | Se construye en HU8 (sprint 2) | H2 (sev. 3). Mientras tanto se usan los montos rápidos del Figma; sin dato sobre ocultarlo o mostrarlo deshabilitado: lo decide el equipo |
+| "Bloqueado" (Inicio) y "apartado" (Compromisos) se mantienen como en el Figma | La dejamos en este sprint | H4 (sev. 2) pide unificar, pero los criterios de HU2 y HU11 usan "Bloqueado"; sin dato de usuarios: lo decide el equipo |
+| El botón volver sigue arriba a la izquierda | La dejamos | H8 es cosmético (sev. 1): solo si sobra tiempo |
 
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve** (baja, media o alta): TODO
-- **Qué hace** (baja, media o alta): TODO
+- **Cómo se ve** (baja, media o alta): se mide con la app publicada.
+- **Qué hace** (baja, media o alta): se mide con la app publicada.
 
 ### Al cerrar: qué sigue y qué nos frena
 
-TODO
+Qué sigue: construir HU2, HU3, HU4, HU5, HU6, HU9 y HU1 con `prompts/02-historia.md`, publicar en GitHub Pages y hacer la prueba de T2 con 3 personas. Qué nos frena: el sprint 1 es el más cargado (6 M y 1 S en una semana) porque entre el 21 dic y el 3 ene no hay sprint; si no alcanza, HU9 y HU1 pasan al sprint 2. Ninguna historia cubre todavía el punto 4 de "funcionando" (ajustes de accesibilidad cognitiva).
 
 <!-- Copien el bloque "Sprint 1" para los sprints 2, 3 y 4. -->

@@ -2,22 +2,33 @@
 
 Pueden construir con la plantilla (HTML, CSS y JavaScript sin build, publicada en GitHub Pages) o con otra tecnología con la que se sientan más cómodos. Elijan lo que elijan, este archivo lo explica para que otra persona, o un agente de IA, pueda seguir el proyecto.
 
-Si usan la plantilla tal como viene, basta con escribir "La plantilla del curso" en la primera respuesta y completar las demás.
-
 ## Qué usamos y por qué
 
-TODO: tecnología (por ejemplo, la plantilla, React con Vite, Flutter web, Figma Make, Lovable), herramienta de IA y dónde se publica. Por qué la eligieron: una ventaja y una limitación que encontraron.
+**La plantilla del curso:** HTML, CSS y JavaScript sin librerías, sin npm y sin paso de build, con los datos en `localStorage` (a través de `js/datos.js`) y publicada en **GitHub Pages**. La única dependencia externa es la fuente **Inter** de Google Fonts, enlazada en `index.html` porque es la tipografía del Figma. Herramienta de IA: **Claude** (Anthropic), con las instrucciones de `AGENTS.md` y los prompts de `prompts/`.
+
+Por qué: el sprint 1 dura una semana y lleva siete historias, así que preferimos no configurar herramientas; la plantilla se abre con doble clic y se publica sola con cada commit a `main`, lo que cumple "se abre desde una URL pública". Ventaja: cualquiera de los cuatro puede abrirla y revisarla sin instalar nada. Limitación: los datos viven en el navegador de cada persona (no se comparten entre el celular y el computador, y se pierden si se borran los datos del sitio), y sin componentes hay que repetir a mano el mismo marcado en varias pantallas.
 
 ## Cómo se ejecuta
 
-TODO: los pasos para abrirla en un computador (por ejemplo, "doble clic en index.html" o "npm install y npm run dev").
+1. Clonar o descargar el repositorio (`https://github.com/davidcanizares-f/Qaudal_App`).
+2. Abrir `index.html` con doble clic en Chrome, Edge o Firefox. También sirve la extensión **Live Server** de VS Code (clic derecho en `index.html` → *Open with Live Server*).
+3. Para probar como en el celular: herramientas de desarrollo del navegador (F12) → modo dispositivo, 390 × 844. En el computador, con **Vista: celular**, la app aparece dentro de un marco de celular.
+
+No hay que instalar nada ni ejecutar comandos.
 
 ## Cómo se publica
 
-TODO: dónde está publicada (GitHub Pages, Netlify, Vercel, Firebase Hosting u otro) y los pasos para publicar un cambio.
+- **Dónde:** GitHub Pages, en <https://davidcanizares-f.github.io/Qaudal_App/>.
+- **La primera vez:** en el repositorio, *Settings → Pages → Source: Deploy from a branch → Branch: main, /(root) → Save*. A los 1 o 2 minutos aparece la URL.
+- **Para publicar un cambio:** hacer commit en `main` (un commit por historia, con su Id: `HU4: registrar gasto desde Inicio`) y sincronizar. GitHub Pages lo publica solo en 1 o 2 minutos; recargar la página en el celular para verlo.
 
 ## Qué tendría que saber otra persona para seguir
 
-TODO: dónde está cada parte (pantallas, datos, estilos), cómo se guardan los datos y cualquier cosa que no sea obvia. Si usaron un generador sin código, el enlace al proyecto y qué se exportó a este repositorio.
+- **Pantallas:** cada pantalla del Figma es una `<section data-pantalla="nombre">` en `index.html` y se navega con enlaces `#/nombre` (lo maneja `js/app.js`). Las hojas inferiores (Gasto rápido, Mover dinero) y los avisos van sobre la pantalla actual.
+- **Datos:** se guardan en `localStorage` solo a través de `js/datos.js` (`Datos.leer` y `Datos.guardar`). El dinero se guarda en **centavos** (enteros: $3.50 = 350), nunca con decimales, para que las sumas cuadren. Los datos de ejemplo del Figma (`docs/03-figma.md`) son los datos iniciales.
+- **Historial que no borra:** cada acción (repartir, gastar, mover) agrega un movimiento; revertir agrega el movimiento inverso y marca el original como revertido. Nada se elimina.
+- **Estilos:** colores, tipografía, espaciado y radios salen de `css/tokens.css`, que copia `docs/DESIGN.md`; `css/estilos.css` solo usa esas variables. Si cambia el color principal, también cambia en `manifest.json` y en `<meta name="theme-color">`.
+- **Reiniciar los datos de ejemplo** (por ejemplo, entre participantes de una prueba): en el navegador, borrar los datos del sitio (F12 → Application → Storage → Clear site data; en el celular, configuración del navegador → datos del sitio).
+- **Docs que manda el agente:** `AGENTS.md` y los archivos de `docs/`; las historias están en `docs/04-backlog.md` y solo se construyen las que están ahí.
 
 Nunca pongan claves, tokens ni contraseñas en este archivo ni en el repositorio.
