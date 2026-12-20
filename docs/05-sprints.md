@@ -14,7 +14,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 |---|---|---|---|
 | Docs | `docs/` completo con el P1, el P2 y el backlog del Taller ágil; capturas del Figma en `docs/figma/`; colores y tipografía del Figma en `docs/DESIGN.md` y `css/tokens.css`; nombre, color e ícono de la app en `manifest.json` e `img/` | Derek Yépez (responsable de `docs/`) | `Docs: llenar docs del P1, P2 y Taller ágil` |
 | HU2 | Pendiente de construir (responsable: Sebastián Orbe) | — | — |
-| HU3 | Pendiente de construir (responsable: David Cañizares) | — | — |
+| HU3 | Modelo de datos en `js/modelo.js`: buckets y movimientos del Figma como datos iniciales, montos en centavos, guardado en `localStorage` con `js/datos.js` (prefijo `qaudal:`) y reversión que crea el movimiento inverso sin borrar. Probado: tras repartir $300.00 y gastar $3.50, al cerrar y reabrir siguen libre $331.00, bloqueado $550.00 y los 9 movimientos | Por revisar por el equipo (responsable: David Cañizares) | `HU3: guardar buckets y movimientos al cerrar y reabrir` |
 | HU4 | Pendiente de construir (responsable: Jean Pierre Rosas) | — | — |
 | HU5 | Pendiente de construir (responsable: Derek Yépez) | — | — |
 | HU6 | Pendiente de construir (responsable: Sebastián Orbe) | — | — |
