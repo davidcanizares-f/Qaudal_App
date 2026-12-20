@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<!-- data-vista="todas": la app se adapta al celular y al computador.
-     data-vista="celular": su Figma es solo de teléfono; en el computador se ve dentro de un marco de celular
-     (lo decide docs/DESIGN.md, sección Layout). -->
+<!-- data-vista="celular": nuestro Figma es solo de teléfono; en el computador la app se ve dentro de un
+     marco de celular (docs/DESIGN.md, sección Layout). -->
 <html lang="es" data-vista="celular">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Qaudal</title>
   <!-- Para instalarla en el celular (Agregar a pantalla de inicio): nombre e ícono en manifest.json e img/. -->
   <script>
@@ -23,51 +22,120 @@
   <meta name="theme-color" content="#0b6b73">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <!-- Inter, la tipografía del Figma (docs/DESIGN.md). Si no carga, se usa la del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header class="barra">
-    <h1>Proyecto HCI</h1>
-  </header>
-
   <main>
     <!-- Una <section data-pantalla="..."> por pantalla del Figma (docs/03-figma.md).
-         El agente reemplaza estas dos pantallas de muestra con las del proyecto. -->
-    <section data-pantalla="inicio">
-      <h2>La plantilla funciona</h2>
-      <div class="tarjeta">
-        <p>Si ven esta página publicada, GitHub Pages está listo.</p>
-        <p>Siguiente paso: llenen los archivos de la carpeta <code>docs/</code> y pidan al agente la primera historia con <code>prompts/01-arrancar.md</code>.</p>
+         data-con-barra: la pantalla lleva la barra inferior (Inicio, Compromisos, Historial). -->
+
+    <!-- Pantalla 1: Inicio (HU2) -->
+    <section data-pantalla="inicio" data-con-barra>
+      <header class="encabezado">
+        <h2 class="logo">Qaudal</h2>
+        <span class="fecha" id="inicio-fecha"></span>
+      </header>
+
+      <div class="tarjeta-resumen resumen-saldo">
+        <p class="resumen-etiqueta">Disponible para gastar</p>
+        <p class="monto-grande" id="inicio-disponible"></p>
+        <div class="barra-estado" aria-hidden="true">
+          <span class="barra-bloqueado" id="inicio-barra-bloqueado"></span>
+          <span class="barra-libre" id="inicio-barra-libre"></span>
+        </div>
+        <dl class="resumen-columnas">
+          <div><dt><span class="punto punto-libre" aria-hidden="true"></span>Libre</dt><dd id="inicio-libre"></dd></div>
+          <div><dt><span data-icono="candado"></span>Bloqueado</dt><dd id="inicio-bloqueado"></dd></div>
+          <div><dt>Total</dt><dd id="inicio-total"></dd></div>
+        </dl>
       </div>
-      <div class="acciones">
-        <a class="boton principal" href="#/prueba">Probar la navegación</a>
+
+      <div class="fila-titulo">
+        <h3>Tus buckets</h3>
       </div>
+      <ul class="lista-buckets" id="inicio-buckets"></ul>
     </section>
 
-    <section data-pantalla="prueba">
-      <h2>Segunda pantalla</h2>
-      <p>Esta pantalla se abrió con el enlace <code>#/prueba</code>. Así se conectan las pantallas del flujo.</p>
-      <p>Veces que abrieron esta pantalla en este navegador: <strong id="contador">0</strong> (se guarda con <code>js/datos.js</code>).</p>
-      <div class="acciones">
-        <a class="boton" href="#/inicio">Volver</a>
-      </div>
+    <!-- Pantalla 7: Compromisos (vista del Figma con sus datos; agregar pagos es HU11, sprint 3) -->
+    <section data-pantalla="compromisos" data-con-barra>
+      <header class="encabezado-pantalla">
+        <h2>Compromisos</h2>
+      </header>
+      <p class="descripcion">Dinero apartado para tus pagos. Se descuenta solo o te avisamos antes.</p>
+
+      <h3>Automáticos</h3>
+      <ul class="lista-filas">
+        <li class="movimiento">
+          <span class="movimiento-icono" data-icono="casa"></span>
+          <span class="movimiento-texto">
+            <span class="movimiento-titulo">Arriendo</span>
+            <span class="movimiento-meta">1 nov, en 15 días</span>
+            <span class="insignia insignia-automatico"><span data-icono="repetir"></span>Automático</span>
+          </span>
+          <span class="movimiento-derecha"><span class="movimiento-monto">$250.00</span></span>
+        </li>
+        <li class="movimiento">
+          <span class="movimiento-icono" data-icono="mover"></span>
+          <span class="movimiento-texto">
+            <span class="movimiento-titulo">Internet</span>
+            <span class="movimiento-meta">5 nov, en 19 días</span>
+            <span class="insignia insignia-automatico"><span data-icono="repetir"></span>Automático</span>
+          </span>
+          <span class="movimiento-derecha"><span class="movimiento-monto">$22.00</span></span>
+        </li>
+      </ul>
+
+      <h3>Recordatorios</h3>
+      <ul class="lista-filas">
+        <li class="movimiento">
+          <span class="movimiento-icono icono-aviso" data-icono="campana"></span>
+          <span class="movimiento-texto">
+            <span class="movimiento-titulo">Copias y materiales</span>
+            <span class="movimiento-meta">20 oct, en 3 días</span>
+            <span class="insignia insignia-recordatorio"><span data-icono="campana"></span>Recordatorio</span>
+          </span>
+          <span class="movimiento-derecha"><span class="movimiento-monto">$12.00</span></span>
+        </li>
+        <li class="movimiento">
+          <span class="movimiento-icono icono-aviso" data-icono="campana"></span>
+          <span class="movimiento-texto">
+            <span class="movimiento-titulo">Tarjeta de crédito</span>
+            <span class="movimiento-meta">8 nov, en 22 días</span>
+            <span class="insignia insignia-recordatorio"><span data-icono="campana"></span>Recordatorio</span>
+          </span>
+          <span class="movimiento-derecha"><span class="movimiento-monto">$45.00</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Pantalla 6: Historial (HU2 muestra la lista; HU1 agrega Revertir) -->
+    <section data-pantalla="historial" data-con-barra>
+      <header class="encabezado-pantalla">
+        <h2>Historial</h2>
+      </header>
+      <p class="descripcion">Nada se borra. Si te equivocas, reviértelo y quedan los dos registros.</p>
+      <ul class="lista-filas" id="historial-lista"></ul>
     </section>
   </main>
+
+  <!-- Barra inferior fija (Memoria espacial, Tidwell): siempre los mismos tres destinos. -->
+  <nav class="barra-inferior" aria-label="Secciones">
+    <a href="#/inicio"><span class="pestana-icono" data-icono="casa"></span>Inicio</a>
+    <a href="#/compromisos"><span class="pestana-icono" data-icono="reloj"></span>Compromisos</a>
+    <a href="#/historial"><span class="pestana-icono" data-icono="historial"></span>Historial</a>
+  </nav>
 
   <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
   <script src="js/datos.js"></script>
   <script src="js/modelo.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/app.js"></script>
-  <script>
-    // Muestra de cómo guardar un dato: borrar cuando el agente construya la primera historia.
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#/prueba') {
-        const veces = Datos.leer('visitas', 0) + 1;
-        Datos.guardar('visitas', veces);
-        document.getElementById('contador').textContent = veces;
-      }
-    });
-  </script>
+  <script src="js/inicio.js"></script>
+  <script src="js/historial.js"></script>
 </body>
 </html>
