@@ -12,7 +12,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
-| Docs | `docs/` completo con el P1, el P2 y el backlog del Taller ágil; capturas del Figma en `docs/figma/`; colores y tipografía del Figma en `docs/DESIGN.md` y `css/tokens.css`; nombre y color de la app en `manifest.json` | Derek Yépez (responsable de `docs/`) | `Docs: llenar docs del P1, P2 y Taller ágil` |
+| Docs | `docs/` completo con el P1, el P2 y el backlog del Taller ágil; capturas del Figma en `docs/figma/`; colores y tipografía del Figma en `docs/DESIGN.md` y `css/tokens.css`; nombre, color e ícono de la app en `manifest.json` e `img/` | Derek Yépez (responsable de `docs/`) | `Docs: llenar docs del P1, P2 y Taller ágil` |
 | HU2 | Pendiente de construir (responsable: Sebastián Orbe) | — | — |
 | HU3 | Pendiente de construir (responsable: David Cañizares) | — | — |
 | HU4 | Pendiente de construir (responsable: Jean Pierre Rosas) | — | — |
@@ -54,6 +54,7 @@ Diferencias previstas antes de construir. Cada una lleva su dato; las que no tie
 | "Otro valor" se ve en Gasto rápido y Mover dinero pero no se puede usar | Se construye en HU8 (sprint 2) | H2 (sev. 3). Mientras tanto se usan los montos rápidos del Figma; sin dato sobre ocultarlo o mostrarlo deshabilitado: lo decide el equipo |
 | "Bloqueado" (Inicio) y "apartado" (Compromisos) se mantienen como en el Figma | La dejamos en este sprint | H4 (sev. 2) pide unificar, pero los criterios de HU2 y HU11 usan "Bloqueado"; sin dato de usuarios: lo decide el equipo |
 | El botón volver sigue arriba a la izquierda | La dejamos | H8 es cosmético (sev. 1): solo si sobra tiempo |
+| Ícono de la app (`img/icono-192.png` y `img/icono-512.png`): el símbolo del logo de Qaudal sobre fondo `#0B2A35`; el Figma no tiene ícono | Lo agregamos | Sin dato de usuarios: es para la pestaña del navegador y para instalarla en el celular. En la app el logo sigue siendo la palabra "Qaudal" en texto, como en el Figma |
 
 ### Fidelidad al cerrar el sprint
 

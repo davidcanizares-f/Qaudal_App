@@ -135,6 +135,7 @@ Qaudal es para Andrés (`docs/01-persona.md`): 21 años, poco conocimiento finan
 - `toast` `#064E55` con borde `#00C7B3`: aviso de confirmación, texto blanco (9,4:1). `scrim`: fondo atenuado detrás de las hojas.
 - `split-*`: solo para los tramos de la barra del reparto (decorativa; cada fila dice su nombre, porcentaje y monto en texto).
 - `disabled` sobre `disabled-bg`: solo para "Confirmar reparto" deshabilitado (los controles deshabilitados están exentos del 4,5:1, pero el chip "Te pasaste" explica por qué).
+- Logo e ícono: en las pantallas el logo es la palabra "Qaudal" en `primary`, 22 px Semi Bold (como en el Figma). El logo completo está en `img/logo-qaudal.jpg`; su símbolo, sobre fondo `#0B2A35`, es el ícono de la app (`img/icono-192.png` y `img/icono-512.png`), y ese fondo es también el `background_color` de `manifest.json` (pantalla de carga al instalarla).
 - No se usa el `#00C8B3` del Figma como fondo de un botón con texto blanco: da 2,1:1 (ver `docs/05-sprints.md`).
 
 ## Typography
