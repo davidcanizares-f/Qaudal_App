@@ -55,11 +55,40 @@
         </dl>
       </div>
 
+      <a class="boton principal" href="#/repartir"><span data-icono="ingreso"></span>Repartir un ingreso</a>
+
       <div class="fila-titulo">
         <h3>Tus buckets</h3>
         <button type="button" class="boton" id="inicio-gasto-rapido"><span data-icono="mas"></span>Gasto rápido</button>
       </div>
       <ul class="lista-buckets" id="inicio-buckets"></ul>
+    </section>
+
+    <!-- Pantalla 2: Repartir ingreso (HU6) -->
+    <section data-pantalla="repartir">
+      <header class="encabezado-pantalla">
+        <a class="boton-circular" href="#/inicio" aria-label="Volver a Inicio sin repartir"><span data-icono="atras"></span></a>
+        <h2>Repartir ingreso</h2>
+      </header>
+
+      <div class="tarjeta-resumen">
+        <p class="resumen-etiqueta">Ingreso recibido</p>
+        <p class="monto-grande" id="reparto-ingreso"></p>
+        <p class="resumen-etiqueta" id="reparto-etiqueta"></p>
+      </div>
+
+      <div class="fila-titulo">
+        <h3>Reparto propuesto</h3>
+        <button type="button" class="chip chip-suave" id="reparto-mes-pasado"><span data-icono="repetir"></span>Igual que el mes pasado</button>
+      </div>
+      <div class="barra-reparto" id="reparto-barra" aria-hidden="true"></div>
+      <ul class="lista-filas" id="reparto-filas"></ul>
+
+      <div class="total-reparto" aria-live="polite">
+        <p id="reparto-chip"></p>
+        <p class="reparto-total" id="reparto-total"></p>
+      </div>
+      <button type="button" class="boton principal boton-confirmar" id="reparto-confirmar" aria-describedby="reparto-chip reparto-total"><span data-icono="check"></span>Confirmar reparto</button>
     </section>
 
     <!-- Pantalla 3: Detalle de bucket (HU5; HU9 agrega Mover dinero). Ruta: #/detalle/comida -->
@@ -194,5 +223,6 @@
   <script src="js/historial.js"></script>
   <script src="js/gasto.js"></script>
   <script src="js/detalle.js"></script>
+  <script src="js/reparto.js"></script>
 </body>
 </html>
