@@ -206,6 +206,26 @@ body.con-barra .barra-inferior { display: flex; }
 .barra-inferior a.activa { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
 .barra-inferior a.activa .pestana-icono { background: var(--color-primary-soft); }
 
+/* ---------- Detalle de bucket ---------- */
+.encabezado-pantalla h2 { flex: 1; }
+.estado-detalle { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: var(--font-weight-medium); }
+.estado-detalle .icono { width: 16px; height: 16px; }
+.es-libre { color: var(--color-success); }
+.es-bloqueado { color: var(--color-warning); }
+.mosaicos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin: var(--space-sm) 0 0; text-align: left; }
+.mosaico { padding: var(--space-sm) var(--space-md); border-radius: var(--rounded-sm); }
+.mosaico dt { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-on-surface-muted); }
+.mosaico dt .icono { width: 20px; height: 20px; color: inherit; }
+.mosaico-libre dt .icono { color: var(--color-success); }
+.mosaico-bloqueado dt .icono { color: var(--color-warning); }
+.mosaico dd { margin: 0 0 0 28px; font-weight: var(--font-weight-semibold); }
+.mosaico-libre { background: var(--color-success-bg); }
+.mosaico-bloqueado { background: var(--color-warning-bg); }
+.mosaico dd { color: var(--color-on-surface); }
+.acciones-detalle { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.acciones-detalle .boton.principal { margin-top: 0; }
+.vacio { color: var(--color-on-surface-muted); padding: var(--space-md) 0; }
+
 /* ---------- Hojas inferiores (Gasto rápido, Mover dinero) ---------- */
 .capa { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; }
 .capa[hidden] { display: none; }

@@ -24,6 +24,7 @@ colors:
   bucket-blocked-bg: "#ece4d1"
   bucket-blocked-line: "#b09a70"
   bucket-blocked-ink: "#3a3223"
+  tint: "rgba(255, 255, 255, 0.2)"
   reverted-bg: "#eff1f4"
   reverted-line: "#c3ccd6"
   reversal-bg: "#e3f3f0"

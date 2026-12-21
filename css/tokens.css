@@ -28,6 +28,7 @@
   --color-bucket-blocked-bg: #ece4d1;
   --color-bucket-blocked-line: #b09a70;
   --color-bucket-blocked-ink: #3a3223;
+  --color-tint: rgba(255, 255, 255, 0.2); /* círculo del ícono y etiqueta sobre un bucket Libre */
   --color-reverted-bg: #eff1f4;
   --color-reverted-line: #c3ccd6;
   --color-reversal-bg: #e3f3f0;
