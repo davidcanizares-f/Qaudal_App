@@ -38,10 +38,10 @@ Estados: Pendiente, En curso, Hecha (cumple su criterio y está publicada), No e
 |---|---|---|---|
 | 1 | 12 (lun 14 al dom 20 dic; entrega dom 20 dic, 23:59) | Publicar la app con el flujo principal completo (repartir, gastar, mover y revertir), con datos que se guardan y el repositorio documentado. | HU2, HU3, HU4, HU5, HU6, HU9, HU1 (en orden de construcción; 6 M y 1 S). Si no alcanza, HU9 y HU1 pasan al sprint 2 |
 | — | 21 dic al 3 ene | Vacaciones: no hay sprint. | — |
-| 2 | 13 (lun 4 al dom 10 ene) | Completar las historias Debe que faltan: ajustar el reparto en dólares y escribir otro valor, con el aviso grande y Deshacer. | HU7, HU8, HU10 |
+| 2 | 13 (lun 4 al dom 10 ene) | Completar las historias Debe que faltan: ajustar el reparto en dólares y escribir otro valor, con el aviso grande y Deshacer. | HU7, HU8, HU10, y la prueba de T2 con 3 personas que pasó del sprint 1 |
 | 3 | 14 (lun 11 al dom 17 ene) | Pulir el estilo de interacción en el Historial y, si alcanza, sumar Compromisos. | HU12, HU11 |
 | 4 | 15 (lun 18 al dom 24 ene) | Repetir las tres tareas con personas nuevas, comparar línea base, prototipo y app, y corregir lo que falle. | Correcciones de la prueba (reserva) |
 
 **Quién toma cada historia en el sprint 1:** HU2 y HU6, Sebastián Orbe; HU3 y HU1, David Cañizares; HU4 y HU9, Jean Pierre Rosas; HU5, Derek Yépez (que además arma `docs/` y el README).
 
-**Pruebas con usuarios:** sprint 1, registro de gastos (desde Inicio y desde el bucket) con 3 personas, las 2 de la validación del P2 y 1 más (éxito, tiempo, errores y toques de T2 frente a la línea base y al prototipo). Sprint 4, T1 a T3 con personas nuevas (meta: 5), con éxito, tiempo, errores, toques y SUS.
+**Pruebas con usuarios:** sprint 2, registro de gastos (desde Inicio y desde el bucket) con 3 personas, las 2 de la validación del P2 y 1 más (éxito, tiempo, errores y toques de T2 frente a la línea base y al prototipo). Estaba planificada para el sprint 1 y el equipo la movió al sprint 2 porque el sprint 1 se usó completo para construir y publicar las 7 historias; en el sprint 1 se hizo la prueba con el equipo vecino (`docs/05-sprints.md`). Sprint 4, T1 a T3 con personas nuevas (meta: 5), con éxito, tiempo, errores, toques y SUS.
