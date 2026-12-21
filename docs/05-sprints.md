@@ -60,16 +60,24 @@ Diferencias previstas antes de construir. Cada una lleva su dato; las que no tie
 | El detalle de un bucket lista todos sus movimientos con lo que sumaron o restaron a ese bucket (en Transporte aparece también "Mover a Comida −$10.00", que el Figma no muestra) | La dejamos | Los datos tienen que cuadrar con el Historial; sin dato de usuarios |
 | El detalle de un bucket Bloqueado (Arriendo, Ahorro) no tiene Gasto rápido ni Mover dinero | La dejamos | HU9 dice "de un bucket libre a otro" y en Gasto rápido solo hay buckets Libre (Figma) |
 | "Deshacer" del aviso de Mover dinero crea la reversión en el Historial ("Reversión de: Mover a Comida") en lugar de borrar el movimiento (en el Figma solo vuelve al detalle) | La dejamos | Regla "Nada se borra" del Historial y Exploración segura (Tidwell); HU10 (sprint 2) lleva Deshacer a los demás avisos |
+| En el computador, el marco de celular conserva siempre la proporción 390 × 844 y se achica entero si la ventana es baja (la plantilla le recortaba la altura y se veía casi cuadrado en una laptop) | La corregimos | Punto 1 de "funcionando": se abre en el computador del laboratorio y debe verse como el celular del Figma; sin dato de usuarios |
 | El botón volver sigue arriba a la izquierda | La dejamos | H8 es cosmético (sev. 1): solo si sobra tiempo |
 | Ícono de la app (`img/icono-192.png` y `img/icono-512.png`): el símbolo del logo de Qaudal sobre fondo `#0B2A35`; el Figma no tiene ícono | Lo agregamos | Sin dato de usuarios: es para la pestaña del navegador y para instalarla en el celular. En la app el logo sigue siendo la palabra "Qaudal" en texto, como en el Figma |
 
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve** (baja, media o alta): se mide con la app publicada.
-- **Qué hace** (baja, media o alta): se mide con la app publicada.
+- **Cómo se ve** (baja, media o alta): la decide el equipo al comparar la app publicada con las capturas de `docs/figma/`.
+- **Qué hace** (baja, media o alta): la decide el equipo al hacer T1, T2 y T3 en el celular.
 
 ### Al cerrar: qué sigue y qué nos frena
 
-Qué sigue: construir HU2, HU3, HU4, HU5, HU6, HU9 y HU1 con `prompts/02-historia.md`, publicar en GitHub Pages y hacer la prueba de T2 con 3 personas. Qué nos frena: el sprint 1 es el más cargado (6 M y 1 S en una semana) porque entre el 21 dic y el 3 ene no hay sprint; si no alcanza, HU9 y HU1 pasan al sprint 2. Ninguna historia cubre todavía el punto 4 de "funcionando" (ajustes de accesibilidad cognitiva).
+**Historias hechas:** las 7 del sprint (HU3, HU2, HU4, HU5, HU6, HU9 y HU1), cada una probada contra su criterio de aceptación a 390 px. No fue necesario el plan B: ninguna pasa al sprint 2. Revisión automática al cerrar (la hizo la IA, no es una prueba con usuarios): T1, T2 y T3 se completan de principio a fin con la app servida como en GitHub Pages, los datos siguen iguales al recargar, ningún texto visible mide menos de 16 px y ningún botón o enlace mide menos de 44 × 44 px.
+
+**Objetivo propuesto para el sprint 2 (4 al 10 ene):** completar las historias Debe que faltan, ajustar el reparto escribiendo dólares y registrar cualquier monto con "Otro valor", con avisos que se puedan deshacer: HU7, HU8 y HU10.
+
+**Qué nos frena:**
+- Ninguna historia cubre todavía el punto 4 de "funcionando" (un modo o ajuste de accesibilidad cognitiva, W3C COGA). Hay que decidir si se agrega una historia en el sprint 2.
+- Faltan la prueba de T2 con 3 personas y la prueba con el equipo vecino, que se hacen con la app publicada.
+- Los datos viven en el navegador de cada persona: para repetir una prueba desde cero hay que borrar los datos del sitio (`docs/07-tecnologia.md`).
 
 <!-- Copien el bloque "Sprint 1" para los sprints 2, 3 y 4. -->

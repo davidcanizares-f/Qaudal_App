@@ -57,8 +57,25 @@ function irA(nombre) {
   location.hash = '#/' + nombre;
 }
 
+// Vista: celular en el computador: si la ventana es más baja (o angosta) que el marco de 390 × 844,
+// se achica el marco entero para que conserve la forma de celular y se vea completo.
+function ajustarMarco() {
+  const raiz = document.documentElement;
+  if (raiz.dataset.vista !== 'celular' || window.innerWidth < 600) {
+    raiz.style.removeProperty('--escala-marco');
+    return;
+  }
+  const estilo = getComputedStyle(document.body);
+  const alto = document.body.offsetHeight + parseFloat(estilo.marginTop) * 2;
+  const ancho = document.body.offsetWidth + parseFloat(estilo.marginTop) * 2;
+  const escala = Math.min(1, window.innerHeight / alto, window.innerWidth / ancho);
+  raiz.style.setProperty('--escala-marco', escala.toFixed(3));
+}
+window.addEventListener('resize', ajustarMarco);
+
 window.addEventListener('hashchange', function () { mostrar(rutaDeLaUrl()); });
 document.addEventListener('DOMContentLoaded', function () {
   Ui.ponerIconos(document);
+  ajustarMarco();
   mostrar(rutaDeLaUrl());
 });

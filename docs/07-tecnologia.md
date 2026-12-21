@@ -24,11 +24,12 @@ No hay que instalar nada ni ejecutar comandos.
 
 ## Qué tendría que saber otra persona para seguir
 
-- **Pantallas:** cada pantalla del Figma es una `<section data-pantalla="nombre">` en `index.html` y se navega con enlaces `#/nombre` (lo maneja `js/app.js`). Las hojas inferiores (Gasto rápido, Mover dinero) y los avisos van sobre la pantalla actual.
+- **Pantallas:** cada pantalla del Figma es una `<section data-pantalla="nombre">` en `index.html` (`inicio`, `repartir`, `detalle`, `compromisos`, `historial`) y se navega con enlaces `#/nombre`; el detalle lleva el bucket en la ruta (`#/detalle/comida`). Lo maneja `js/app.js`, donde cada pantalla registra la función que la dibuja (`registrarPantalla`). Las hojas inferiores (Gasto rápido, Mover dinero) y el aviso de confirmación están al final de `index.html` y se muestran sobre la pantalla actual.
+- **Qué hace cada archivo de `js/`:** `datos.js` guarda y lee en `localStorage`; `modelo.js` tiene los buckets, los movimientos, los datos de ejemplo y la reversión (HU3); `ui.js` tiene los íconos, el formato de dinero y fechas, las hojas y el aviso; `inicio.js` (HU2), `historial.js` (lista del Historial), `gasto.js` (HU4 y HU5), `detalle.js` (HU5), `reparto.js` (HU6), `mover.js` (HU9) y `revertir.js` (HU1). Cada archivo empieza con un comentario que dice a qué historia responde.
 - **Datos:** se guardan en `localStorage` solo a través de `js/datos.js` (`Datos.leer` y `Datos.guardar`). El dinero se guarda en **centavos** (enteros: $3.50 = 350), nunca con decimales, para que las sumas cuadren. Los datos de ejemplo del Figma (`docs/03-figma.md`) son los datos iniciales.
 - **Historial que no borra:** cada acción (repartir, gastar, mover) agrega un movimiento; revertir agrega el movimiento inverso y marca el original como revertido. Nada se elimina.
 - **Estilos:** colores, tipografía, espaciado y radios salen de `css/tokens.css`, que copia `docs/DESIGN.md`; `css/estilos.css` solo usa esas variables. Si cambia el color principal, también cambia en `manifest.json` y en `<meta name="theme-color">`.
-- **Reiniciar los datos de ejemplo** (por ejemplo, entre participantes de una prueba): en el navegador, borrar los datos del sitio (F12 → Application → Storage → Clear site data; en el celular, configuración del navegador → datos del sitio).
+- **Reiniciar los datos de ejemplo** (por ejemplo, entre participantes de una prueba): en el navegador, borrar los datos del sitio (F12 → Application → Storage → Clear site data; en el celular, configuración del navegador → datos del sitio), o escribir `Modelo.reiniciar()` en la consola (F12 → Console) y recargar.
 - **Docs que manda el agente:** `AGENTS.md` y los archivos de `docs/`; las historias están en `docs/04-backlog.md` y solo se construyen las que están ahí.
 
 Nunca pongan claves, tokens ni contraseñas en este archivo ni en el repositorio.

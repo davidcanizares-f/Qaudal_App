@@ -323,12 +323,16 @@ h2[tabindex="-1"]:focus { outline: none; }
     background: var(--color-backdrop);
     overflow: hidden;
   }
+  /* El marco mide siempre 390 × 844 (proporción de celular). Si la ventana es más baja,
+     js/app.js lo achica entero con --escala-marco en vez de recortarle la altura. */
   html[data-vista="celular"] body {
     width: calc(var(--frame-width) + 2 * var(--frame-border));
-    height: min(var(--frame-height), calc(100vh - 2 * var(--space-lg)));
+    height: calc(var(--frame-height) + 2 * var(--frame-border));
     margin: var(--space-lg) auto;
     border: var(--frame-border) solid var(--color-frame);
     border-radius: var(--rounded-frame);
+    transform: scale(var(--escala-marco, 1));
+    transform-origin: top center;
   }
   html[data-vista="celular"] main { scrollbar-width: none; }
 }
