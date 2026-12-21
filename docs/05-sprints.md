@@ -25,7 +25,7 @@ Cada historia se subió con un commit propio. Al subir HU2 y HU5 desde la web, a
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
-Una persona del equipo vecino hizo la tarea en la app publicada, sin ayuda del equipo.
+Una persona del equipo vecino hizo la tarea T3 (revertir un movimiento: "Moviste $10 de Transporte a Comida por error. Deshaz ese movimiento y comprueba en el Historial que quedó revertido") en la app publicada, sin ayuda del equipo.
 
 - **¿Terminó la tarea?** Sí, sin ayuda.
 - **Dónde se trabó:** en ninguna parte; completó la tarea sin dudar ni pedir ayuda.
