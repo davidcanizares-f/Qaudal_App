@@ -83,7 +83,11 @@ const Modelo = (function () {
 
   // Del más nuevo al más viejo, como se muestran en el Historial.
   function movimientos() {
-    return estado.movimientos.slice().sort(function (x, y) { return x.fecha < y.fecha ? 1 : -1; });
+    // Si dos tienen la misma hora, va primero el que se hizo después (su id es mayor).
+    return estado.movimientos.slice().sort(function (x, y) {
+      if (x.fecha !== y.fecha) return x.fecha < y.fecha ? 1 : -1;
+      return Number(y.id.slice(1)) - Number(x.id.slice(1));
+    });
   }
   function movimiento(id) { return estado.movimientos.find(function (m) { return m.id === id; }); }
 

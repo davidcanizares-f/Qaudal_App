@@ -161,6 +161,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .movimiento-derecha { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
 .movimiento-monto { font-size: var(--font-size-section); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .movimiento-monto.positivo { color: var(--color-success); }
+.boton-revertir { background: var(--color-surface); padding: var(--space-xs) var(--space-md); }
+#historial-revertir-ultimo { margin-top: var(--space-lg); }
 
 .insignia {
   display: inline-flex; align-items: center; gap: var(--space-xs); align-self: flex-start;

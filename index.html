@@ -169,13 +169,14 @@
       </ul>
     </section>
 
-    <!-- Pantalla 6: Historial (HU2 muestra la lista; HU1 agrega Revertir) -->
+    <!-- Pantalla 6: Historial (HU2 muestra la lista; HU1 agrega Revertir en cada fila) -->
     <section data-pantalla="historial" data-con-barra>
       <header class="encabezado-pantalla">
         <h2>Historial</h2>
       </header>
       <p class="descripcion">Nada se borra. Si te equivocas, reviértelo y quedan los dos registros.</p>
       <ul class="lista-filas" id="historial-lista"></ul>
+      <button type="button" class="boton principal" id="historial-revertir-ultimo" hidden><span data-icono="deshacer"></span>Revertir último movimiento</button>
     </section>
   </main>
 
@@ -247,5 +248,6 @@
   <script src="js/detalle.js"></script>
   <script src="js/reparto.js"></script>
   <script src="js/mover.js"></script>
+  <script src="js/revertir.js"></script>
 </body>
 </html>

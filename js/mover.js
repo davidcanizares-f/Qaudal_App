@@ -52,8 +52,8 @@
     Ui.aviso('Moviste ' + Ui.dinero(elegido.monto) + ' a ' + a.nombre, function () {
       const r = Modelo.revertir(mov.id);
       refrescar();
-      Ui.aviso(r.ok ? 'Movimiento revertido'
-        : 'No se pudo deshacer: ' + r.bucket.nombre + ' ya no tiene ese dinero libre.');
+      if (r.ok) Ui.aviso('Movimiento revertido');
+      else Ui.aviso('No se pudo deshacer: ' + r.bucket.nombre + ' ya no tiene ese dinero libre.', null, true);
     });
   }
 

@@ -100,10 +100,12 @@ const Ui = (function () {
   /* ---------- Aviso de confirmación ---------- */
   // Queda en pantalla hasta tocar la X (Encuesta P12: 10 de 34 dudaron si la acción se hizo).
   // "alDeshacer" muestra el botón Deshacer (al mover dinero, como en el Figma).
+  // "esProblema" cambia el check por un ícono de alerta, para no confirmar algo que no se hizo.
   let deshacerActual = null;
 
-  function aviso(mensaje, alDeshacer) {
+  function aviso(mensaje, alDeshacer, esProblema) {
     const capa = document.getElementById('aviso');
+    document.querySelector('#aviso .aviso-icono').innerHTML = icono(esProblema ? 'alerta' : 'check');
     document.getElementById('aviso-texto').textContent = mensaje;
     const deshacer = document.getElementById('aviso-deshacer');
     deshacerActual = alDeshacer || null;
