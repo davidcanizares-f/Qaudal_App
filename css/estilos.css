@@ -281,6 +281,13 @@ body.con-barra .barra-inferior { display: flex; }
 }
 .chip .icono { width: 18px; height: 18px; }
 .chip.elegido { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.caja-origen {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-md); border-radius: var(--rounded-md); background: var(--color-surface-alt);
+}
+.caja-origen .icono { color: var(--color-primary); }
+.nota { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); color: var(--color-on-surface-muted); }
+.nota .icono { width: 18px; height: 18px; }
 .mensaje-error:empty { display: none; }
 .mensaje-error {
   margin-top: var(--space-md); padding: var(--space-sm) var(--space-md);

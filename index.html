@@ -91,7 +91,7 @@
       <button type="button" class="boton principal boton-confirmar" id="reparto-confirmar" aria-describedby="reparto-chip reparto-total"><span data-icono="check"></span>Confirmar reparto</button>
     </section>
 
-    <!-- Pantalla 3: Detalle de bucket (HU5; HU9 agrega Mover dinero). Ruta: #/detalle/comida -->
+    <!-- Pantalla 3: Detalle de bucket (HU5 y HU9). Ruta: #/detalle/comida -->
     <section data-pantalla="detalle">
       <header class="encabezado-pantalla">
         <a class="boton-circular" href="#/inicio" aria-label="Volver a Inicio"><span data-icono="atras"></span></a>
@@ -109,6 +109,7 @@
       </div>
 
       <div class="acciones-detalle" id="detalle-acciones">
+        <button type="button" class="boton principal" id="detalle-mover"><span data-icono="mover"></span>Mover dinero</button>
         <button type="button" class="boton" id="detalle-gasto-rapido"><span data-icono="mas"></span>Gasto rápido</button>
       </div>
 
@@ -204,6 +205,27 @@
     </div>
   </div>
 
+  <!-- Hoja inferior: Mover dinero (HU9). "Otro valor" llega con HU8 (sprint 2). -->
+  <div class="capa" id="hoja-mover" hidden>
+    <div class="fondo-hoja" data-cerrar-hoja></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="mover-titulo">
+      <span class="asa" aria-hidden="true"></span>
+      <header class="hoja-encabezado">
+        <h2 id="mover-titulo">Mover dinero</h2>
+        <button type="button" class="boton-circular" data-cerrar-hoja aria-label="Cerrar"><span data-icono="cerrar"></span></button>
+      </header>
+      <p class="caja-origen" id="mover-de"></p>
+      <p class="etiqueta-campo" id="mover-destinos-etiqueta">A qué bucket</p>
+      <div class="chips" id="mover-destinos" role="group" aria-labelledby="mover-destinos-etiqueta"></div>
+      <p class="etiqueta-campo" id="mover-montos-etiqueta">Monto</p>
+      <p class="monto-grande monto-hoja" id="mover-monto" aria-live="polite"></p>
+      <div class="chips" id="mover-montos" role="group" aria-labelledby="mover-montos-etiqueta"></div>
+      <p class="nota"><span data-icono="deshacer"></span>Podrás revertirlo desde el Historial.</p>
+      <p class="mensaje-error" id="mover-error" role="alert"></p>
+      <button type="button" class="boton principal" id="mover-confirmar"><span data-icono="mover"></span><span id="mover-boton-texto">Mover $10.00</span></button>
+    </div>
+  </div>
+
   <!-- Aviso de confirmación: centrado, con ícono, X y (al mover dinero) Deshacer. -->
   <div class="capa capa-aviso" id="aviso" hidden>
     <div class="aviso" role="status" aria-live="polite">
@@ -224,5 +246,6 @@
   <script src="js/gasto.js"></script>
   <script src="js/detalle.js"></script>
   <script src="js/reparto.js"></script>
+  <script src="js/mover.js"></script>
 </body>
 </html>
